@@ -1,0 +1,13 @@
+{
+  "name": "cm-kamal-yojana",
+  "version": "1.0.0",
+  "description": "CM Kamal Yojana information portal with Vercel Web Analytics",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Static site - open index.html in browser'",
+    "build": "echo 'No build step required for static site'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
