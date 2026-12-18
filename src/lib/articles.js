@@ -10,8 +10,12 @@ export function sortArticles(articles) {
     if (a.data.order && b.data.order) return a.data.order - b.data.order;
     if (a.data.order) return -1;
     if (b.data.order) return 1;
-    return b.data.published.valueOf() - a.data.published.valueOf();
+    return (b.data.published?.valueOf() || 0) - (a.data.published?.valueOf() || 0);
   });
+}
+
+export function isPublishedArticle(article) {
+  return article.data.draft !== true && Boolean(article.data.title?.trim());
 }
 
 export function articlePath(article) {
@@ -19,7 +23,7 @@ export function articlePath(article) {
 }
 
 export function articleLinkMarkup(articles) {
-  return sortArticles(articles).map((article) => {
+  return sortArticles(articles.filter(isPublishedArticle)).map((article) => {
     const category = article.data.category;
     return `<a class="article-link" href="${articlePath(article)}" data-category="${escapeHtml(category)}"><strong>${escapeHtml(article.data.listingTitle || article.data.title)}</strong><span class="meta">${escapeHtml(article.data.subtitle || categoryNames[category]?.[0] || category)}</span></a>`;
   }).join('');

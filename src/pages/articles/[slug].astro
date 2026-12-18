@@ -8,7 +8,9 @@ import { articlePath, sortArticles } from '../../lib/articles.js';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
-  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+  return articles
+    .filter((article) => article.data.draft !== true && article.data.title?.trim())
+    .map((article) => ({ params: { slug: article.id }, props: { article } }));
 }
 
 const { article } = Astro.props;
@@ -18,15 +20,15 @@ const path = articlePath(article);
 const page = sourceHtml && legacySourceExists(sourceHtml) ? readLegacyPage(sourceHtml) : null;
 const segments = page ? splitAdSlots(page.body) : [];
 const canonical = new URL(path, Astro.site).href;
-const related = sortArticles((await getCollection('articles')).filter((item) => item.id !== article.id && item.data.category === category).slice(0, 3));
+const related = sortArticles((await getCollection('articles')).filter((item) => item.id !== article.id && item.data.draft !== true && item.data.title?.trim() && item.data.category === category).slice(0, 3));
 const socialImage = featuredImage ? await getImage({ src: featuredImage, width: 1200, format: 'webp', quality: 76 }) : null;
 const schema = !page ? {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: title,
   description,
-  datePublished: published.toISOString(),
-  dateModified: (updated || published).toISOString(),
+  ...(published ? { datePublished: published.toISOString() } : {}),
+  ...((updated || published) ? { dateModified: (updated || published).toISOString() } : {}),
   author: { '@type': 'Organization', name: author },
   publisher: { '@type': 'Organization', name: 'Pakki Jankari' },
   mainEntityOfPage: canonical,
@@ -45,7 +47,7 @@ const schema = !page ? {
       <section class="section">
         <span class="eyebrow">CM KAMAL YOJANA GUIDE</span>
         <h1>{title}</h1>
-        <p class="meta">By {author} · Updated {(updated || published).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+        <p class="meta">By {author}{(updated || published) && ` · Updated ${(updated || published).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`}</p>
         {featuredImage && <Picture src={featuredImage} alt={imageAlt || title} widths={[480, 768, 1200]} sizes="(max-width: 700px) 92vw, 900px" formats={['avif', 'webp']} fallbackFormat="webp" quality={76} loading="eager" fetchpriority="high" decoding="async" class="article-featured-image" />}
         <article class="content"><Content /></article>
         {related.length > 0 && <aside class="related-articles"><h2>Related articles</h2><div class="article-list">{related.map((item) => <a class="article-link" href={articlePath(item)}><strong>{item.data.title}</strong><span class="meta">{item.data.category}</span></a>)}</div></aside>}

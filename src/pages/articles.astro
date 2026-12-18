@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import { articleLinkMarkup, articleToolsMarkup } from '../lib/articles.js';
 
 const page = readLegacyPage('articles.html');
-const articles = await getCollection('articles');
+const articles = (await getCollection('articles')).filter((article) => article.data.draft !== true && article.data.title?.trim());
 let body = page.body;
 body = body.replace(/<div class="article-tools">[\s\S]*?<\/div>/, articleToolsMarkup(articles));
 body = body.replace(/<div class="article-list">[\s\S]*?<\/div>/, `<div class="article-list">${articleLinkMarkup(articles)}</div>`);

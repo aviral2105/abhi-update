@@ -4,6 +4,7 @@ listingTitle: 'CM Kamal Yojana First Installment Date: पहली किस्
 subtitle: 'First Installment Date and Payment Details'
 description: 'CM Kamal Yojana first installment date 2026, expected payment, DBT transfer, status checks and important official updates.'
 category: benefits
+draft: false
 tags: [installment, payment, dbt]
 author: Pakki Jankari Editorial Desk
 published: '2026-12-17'

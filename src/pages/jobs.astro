@@ -2,9 +2,11 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getCollection } from 'astro:content';
 
-const notices = (await getCollection('jobNotices', ({ data }) => !data.draft)).sort((a, b) => {
-  const aDate = (a.data.updated || a.data.published).valueOf();
-  const bDate = (b.data.updated || b.data.published).valueOf();
+const notices = (await getCollection('jobNotices', ({ data }) => (
+  data.draft !== true && Boolean(data.title?.trim()) && Boolean(data.officialUrl)
+))).sort((a, b) => {
+  const aDate = (a.data.updated || a.data.published)?.valueOf() || 0;
+  const bDate = (b.data.updated || b.data.published)?.valueOf() || 0;
   return bDate - aDate;
 });
 
@@ -70,7 +72,7 @@ const description = 'Find government job notifications, admit cards and results.
             <h3>{notice.data.title}</h3>
             <p class="job-summary">{notice.data.description}</p>
             {dateDetails(notice).length > 0 && <div class="job-dates">{dateDetails(notice).map((date) => <span>{date}</span>)}</div>}
-            <div class="job-notice-footer"><span>Updated {(notice.data.updated || notice.data.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span><strong>Official notice ↗</strong></div>
+            <div class="job-notice-footer">{(notice.data.updated || notice.data.published) && <span>Updated {(notice.data.updated || notice.data.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}<strong>Official notice ↗</strong></div>
           </a>)}
         </div>
       ) : (

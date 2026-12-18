@@ -4,6 +4,7 @@ listingTitle: 'CM Kamal Yojana Application Rejected? आवेदन रिज�
 subtitle: 'Reasons and Solutions for Rejected Applications'
 description: 'CM Kamal Yojana application rejected? Learn common rejection causes, Aadhaar and voter ID issues, verification steps and complaint options.'
 category: apply
+draft: false
 tags: [application, rejection, correction]
 author: Pakki Jankari Editorial Desk
 published: '2026-12-17'

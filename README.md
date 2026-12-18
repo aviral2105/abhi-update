@@ -43,7 +43,7 @@ Existing articles have Markdown collection records with metadata. Their complete
 
 ## Pages CMS configuration
 
-The repository includes `.pages.yml` for Pages CMS. The article category is a required dropdown with `news` as the default. The Astro schema also falls back to `news` if an entry saved by a CMS integration omits the category, preventing otherwise valid articles from breaking Vercel builds. Its media library stores uploaded article images in `src/assets/article-images/` and writes paths relative to each article Markdown file, so Astro can optimize the image at build time. Keep that `media.input`/`media.output` pairing together; changing the output to `/uploads` would make the frontmatter path incompatible with the current Astro content-image schema.
+The repository includes `.pages.yml` for Pages CMS. Article and job fields are optional, and the Astro schemas tolerate empty/missing values. New entries default to **Draft**, so you can save an incomplete entry without publishing a blank page; fill in the details and set Draft off when it is ready. Article categories default to `news`, job type defaults to `job`, and status defaults to `open`. Drafts and title-less entries are excluded from public pages, the article sitemap, and job listings. Its media library stores uploaded article images in `src/assets/article-images/` and writes paths relative to each article Markdown file, so Astro can optimize the image at build time. Keep that `media.input`/`media.output` pairing together; changing the output to `/uploads` would make the frontmatter path incompatible with the current Astro content-image schema.
 
 ## Publish a government job, admit card, or result
 

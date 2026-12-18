@@ -24,7 +24,6 @@ content:
       - name: category
         label: Category
         type: select
-        required: true
         default: news
         options:
           values:
@@ -36,6 +35,9 @@ content:
             - news
             - announcements
             - education
+      - name: draft
+        type: boolean
+        default: true
       - name: tags
         type: string
         list: true
@@ -73,9 +75,16 @@ content:
       - name: description
         type: text
       - name: noticeType
-        type: string
+        type: select
+        default: job
+        options:
+          values:
+            - job
+            - admit-card
+            - result
       - name: draft
         type: boolean
+        default: true
       - name: organization
         type: string
       - name: officialUrl
@@ -85,7 +94,14 @@ content:
       - name: updated
         type: date
       - name: status
-        type: string
+        type: select
+        default: open
+        options:
+          values:
+            - open
+            - upcoming
+            - closed
+            - released
       - name: applicationStart
         type: date
       - name: applicationEnd

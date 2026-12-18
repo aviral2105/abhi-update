@@ -6,12 +6,12 @@ const staticPaths = [
 ];
 
 export async function GET({ site }) {
-  const articles = await getCollection('articles');
+  const articles = await getCollection('articles', ({ data }) => data.draft !== true && Boolean(data.title?.trim()));
   const urls = [
     ...staticPaths.map((path) => ({ loc: new URL(path, site).href })),
     ...articles.map((article) => ({
       loc: new URL(`/articles/${article.id}.html`, site).href,
-      lastmod: (article.data.updated || article.data.published).toISOString(),
+      lastmod: (article.data.updated || article.data.published)?.toISOString(),
     })),
   ];
   const entries = urls.map(({ loc, lastmod }) => `<url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod.slice(0, 10)}</lastmod>` : ''}</url>`).join('');

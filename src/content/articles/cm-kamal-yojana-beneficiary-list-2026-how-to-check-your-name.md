@@ -9,6 +9,7 @@ description: >-
   this simple guide to learn how to check your application status, verify your
   details, and find official scheme updates.
 category: news
+draft: false
 tags:
   - CM Kamal Yojana
   - CM Kamal Yojana Beneficiary List

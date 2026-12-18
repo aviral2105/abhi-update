@@ -6,8 +6,8 @@ import { articlePath } from '../lib/articles.js';
 import { readLegacyPage } from '../lib/legacy.js';
 
 const page = readLegacyPage('index.html');
-const articles = await getCollection('articles');
-const ordered = [...articles].sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const articles = (await getCollection('articles')).filter((article) => article.data.draft !== true && article.data.title?.trim());
+const ordered = [...articles].sort((a, b) => (b.data.published?.valueOf() || 0) - (a.data.published?.valueOf() || 0));
 const schemeArticles = ordered.filter(({ data }) => ['schemes', 'basics'].includes(data.category)).slice(0, 3);
 const updates = ordered.filter(({ data }) => ['news', 'announcements'].includes(data.category));
 const updateArticles = (updates.length ? updates : ordered).slice(0, 3);
@@ -19,7 +19,7 @@ const topics = [
 ];
 const firstArticle = (categories) => ordered.find(({ data }) => categories.includes(data.category));
 const latest = ordered[0];
-const articleDate = (article) => (article.data.updated || article.data.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const articleDate = (article) => (article.data.updated || article.data.published)?.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) || '';
 ---
 <SiteLayout
   {...page}
@@ -90,7 +90,7 @@ const articleDate = (article) => (article.data.updated || article.data.published
       </div>
       <div class="portal-update-grid">
         {updateArticles.map((article) => <a class="portal-update-card" href={articlePath(article)}>
-          <div class="portal-update-meta"><span class="portal-category">{article.data.category.replace('-', ' ')}</span><time datetime={article.data.published.toISOString()}>{articleDate(article)}</time></div>
+          <div class="portal-update-meta"><span class="portal-category">{article.data.category.replace('-', ' ')}</span>{article.data.published && <time datetime={article.data.published.toISOString()}>{articleDate(article)}</time>}</div>
           <h3>{article.data.title}</h3>
           {article.data.subtitle && <p>{article.data.subtitle}</p>}
           <span class="portal-update-read" data-hi="लेख पढ़ें" data-en="Read guide">Read guide <span aria-hidden="true">→</span></span>

@@ -4,6 +4,7 @@ listingTitle: 'CM Kamal Yojana Form Correction: आवेदन में गल
 subtitle: 'How to Correct Errors in Your Application'
 description: 'CM Kamal Yojana form correction 2026: how to address name, Aadhaar, voter ID and other application errors safely.'
 category: apply
+draft: false
 tags: [form-correction, application, hindi]
 author: Pakki Jankari Editorial Desk
 published: '2026-12-17'
