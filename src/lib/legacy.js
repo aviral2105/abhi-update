@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
@@ -66,4 +66,8 @@ export function splitAdSlots(html) {
     if (index % 3 === 1) segments.push({ type: 'ad', label: part, placement: parts[index + 1] });
     return segments;
   }, []);
+}
+
+export function legacySourceExists(relativePath) {
+  return existsSync(resolve(root, relativePath));
 }

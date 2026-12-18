@@ -3,7 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { getImage, Picture } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
-import { readLegacyPage, splitAdSlots } from '../../lib/legacy.js';
+import { legacySourceExists, readLegacyPage, splitAdSlots } from '../../lib/legacy.js';
 import { articlePath, sortArticles } from '../../lib/articles.js';
 
 export async function getStaticPaths() {
@@ -15,7 +15,7 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const { title, description, seoTitle, seoDescription, sourceHtml, author, published, updated, featuredImage, imageAlt, category } = article.data;
 const path = articlePath(article);
-const page = sourceHtml ? readLegacyPage(sourceHtml) : null;
+const page = sourceHtml && legacySourceExists(sourceHtml) ? readLegacyPage(sourceHtml) : null;
 const segments = page ? splitAdSlots(page.body) : [];
 const canonical = new URL(path, Astro.site).href;
 const related = sortArticles((await getCollection('articles')).filter((item) => item.id !== article.id && item.data.category === category).slice(0, 3));
