@@ -20,6 +20,7 @@ published: 2026-12-19
 updated: 2026-12-19
 sourceHtml: cm-kamal-yojana-beneficiary-list.html
 order: 4
+imageAlt: nothing
 seoTitle: "CM Kamal Yojana Beneficiary List 2026: How to Check Your Name"
 seoDescription: >-
   Check the CM Kamal Yojana Beneficiary List 2026. Learn how to verify your
