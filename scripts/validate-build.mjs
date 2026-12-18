@@ -3,17 +3,18 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 
 const root = resolve('dist');
+const articleSourceFiles = readdirSync('src/content/articles').filter((file) => file.endsWith('.md'));
 const pages = [
   'index.html', 'articles.html', 'jobs.html', 'pages/scheme.html', 'pages/faq.html', 'pages/about-us.html',
   'pages/contact-us.html', 'pages/privacy-policy.html', 'pages/terms.html', 'pages/disclaimer.html',
   'google87b8911ba34a0b25.html', 'robots.txt', 'sitemap.xml',
 ];
 const articleFiles = readdirSync(join(root, 'articles')).filter((file) => file.endsWith('.html'));
-assert.equal(articleFiles.length, 13, `Expected 13 article routes; got ${articleFiles.length}`);
+assert.equal(articleFiles.length, articleSourceFiles.length, `Expected one generated route per Markdown article; found ${articleFiles.length} routes for ${articleSourceFiles.length} entries`);
 for (const path of pages) assert.ok(existsSync(join(root, path)), `Missing generated path: ${path}`);
 
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<url>/g) || []).length, 23, 'Sitemap must list all 23 indexable URLs');
+assert.equal((sitemap.match(/<url>/g) || []).length, 10 + articleSourceFiles.length, 'Sitemap must list all static pages and Markdown article routes');
 assert.match(readFileSync(join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/cm-kamal-yojana\.vercel\.app\/sitemap\.xml/);
 assert.match(readFileSync(join(root, 'google87b8911ba34a0b25.html'), 'utf8'), /google-site-verification: google87b8911ba34a0b25\.html/);
 
@@ -58,4 +59,4 @@ for (const file of htmlFiles) {
 assert.deepEqual(broken, [], `Broken internal links:\n${broken.join('\n')}`);
 
 assert.match(readFileSync(join(root, 'jobs.html'), 'utf8'), /Government jobs, admit cards &#38; results|Government jobs, admit cards &amp; results/);
-console.log(`Validated ${htmlFiles.length} HTML files, 13 article routes, the jobs/admit-cards/results page, 23 sitemap entries, ad placements, SEO metadata, and internal links.`);
+console.log(`Validated ${htmlFiles.length} HTML files, ${articleFiles.length} article routes, the jobs/admit-cards/results page, sitemap entries, ad placements, SEO metadata, and internal links.`);
