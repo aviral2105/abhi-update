@@ -41,10 +41,12 @@ const jobNotices = defineCollection({
   schema: z.object({
     title: optionalText(),
     description: optionalText(),
-    noticeType: z.preprocess(
-      (value) => typeof value === 'string' && value.trim() === '' ? undefined : value,
-      z.enum(['job', 'admit-card', 'result']).default('job'),
-    ),
+    noticeType: z.preprocess((value) => {
+      const noticeType = typeof value === 'string' ? value.trim().toLowerCase() : '';
+      if (noticeType.includes('admit')) return 'admit-card';
+      if (noticeType.includes('result')) return 'result';
+      return 'job';
+    }, z.enum(['job', 'admit-card', 'result']).default('job')),
     draft: z.boolean().default(true),
     organization: optionalText(),
     officialUrl: z.preprocess(
