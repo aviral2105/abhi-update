@@ -8,7 +8,10 @@ const articles = defineCollection({
     listingTitle: z.string().optional(),
     subtitle: z.string().optional(),
     description: z.string(),
-    category: z.enum(['basics', 'apply', 'benefits', 'safety', 'schemes', 'news', 'announcements', 'education']),
+    category: z.enum(['basics', 'apply', 'benefits', 'safety', 'schemes', 'news', 'announcements', 'education'])
+      .nullable()
+      .optional()
+      .transform((value) => value?.trim() || 'news'),
     tags: z.array(z.string()).default([]),
     author: z.string().default('Pakki Jankari Editorial Desk'),
     published: z.coerce.date(),

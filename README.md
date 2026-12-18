@@ -41,6 +41,10 @@ For an article thumbnail, upload the original image to `src/assets/article-image
 
 Existing articles have Markdown collection records with metadata. Their complete legacy HTML remains the rendered source to guarantee no article content, heading, or wording was shortened during migration. The existing articles already contain Hindi and English sections; their full body is retained. For new posts, omit `sourceHtml` and author the body directly in Markdown. Use `schemes`, `news`, or `announcements` categories to have new posts automatically appear in the matching homepage feed; supported categories also include `basics`, `apply`, `benefits`, `safety`, and `education`.
 
+## Pages CMS configuration
+
+The repository includes `.pages.yml` for Pages CMS. The article category is a required dropdown with `news` as the default. The Astro schema also falls back to `news` if an entry saved by a CMS integration omits the category, preventing otherwise valid articles from breaking Vercel builds. Its media library stores uploaded article images in `src/assets/article-images/` and writes paths relative to each article Markdown file, so Astro can optimize the image at build time. Keep that `media.input`/`media.output` pairing together; changing the output to `/uploads` would make the frontmatter path incompatible with the current Astro content-image schema.
+
 ## Publish a government job, admit card, or result
 
 Create a Markdown file in `src/content/jobs/`. It will appear automatically on `/jobs.html`, sorted by its updated/published date, and can be filtered by notice type. Only publish verified information and link directly to the responsible department's official notice page. Do not copy application or download links from unofficial sources.

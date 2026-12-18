@@ -1,3 +1,11 @@
+media:
+  input: src/assets/article-images
+  output: ../../assets/article-images
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp, avif]
+  rename: safe
+  maxsize: 2MB
+
 content:
   - name: articles
     label: Articles
@@ -14,7 +22,20 @@ content:
       - name: description
         type: text
       - name: category
-        type: string
+        label: Category
+        type: select
+        required: true
+        default: news
+        options:
+          values:
+            - basics
+            - apply
+            - benefits
+            - safety
+            - schemes
+            - news
+            - announcements
+            - education
       - name: tags
         type: string
         list: true
@@ -38,6 +59,7 @@ content:
         type: text
       - name: body
         type: rich-text
+
   - name: jobs
     label: Jobs
     type: collection
