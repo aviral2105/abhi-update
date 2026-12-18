@@ -8,6 +8,7 @@ description: >-
   Want to check your name in the CM Kamal Yojana Beneficiary List 2026? Read
   this simple guide to learn how to check your application status, verify your
   details, and find official scheme updates.
+category: news
 tags:
   - CM Kamal Yojana
   - CM Kamal Yojana Beneficiary List
