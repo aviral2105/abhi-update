@@ -1,0 +1,87 @@
+---
+import '../../assets/style.css';
+import '../../assets/theme.css';
+
+const {
+  title,
+  description = '',
+  canonical,
+  robots = 'index,follow,max-image-preview:large',
+  ogTitle = title,
+  ogDescription = description,
+  ogType = 'website',
+  adsenseAccount,
+  themeColor = '#176b45',
+  mainClass = '',
+  headScripts = '',
+  structuredData = '',
+  ogImage,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem('pakki-jankari-theme') || localStorage.getItem('hackthic-theme');
+        document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content={themeColor} />
+    {adsenseAccount && <meta name="google-adsense-account" content={adsenseAccount} />}
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, canonical)} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    {ogImage && <meta name="twitter:image" content={new URL(ogImage, canonical)} />}
+    <Fragment set:html={headScripts} />
+    <Fragment set:html={structuredData} />
+    <slot name="head" />
+  </head>
+  <body>
+    <script is:inline src="/assets/site.js" defer></script>
+    <div class="top"><div class="wrap"><span data-hi="स्वतंत्र सार्वजनिक सूचना मंच" data-en="Independent public information desk">Independent public information desk</span><span data-hi="अंतिम समीक्षा: 15 दिसंबर 2026" data-en="Editorial review: 15 December 2026">Editorial review: 15 December 2026</span></div></div>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="/" aria-label="Pakki Jankari home">Pakki Jankari<span data-hi="योजनाएं · समाचार · अपडेट" data-en="Schemes · News · Updates">Schemes · News · Updates</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation">Menu</button>
+        <nav aria-label="Main navigation">
+          <a href="/" data-hi="होम" data-en="Home">Home</a>
+          <a href="/#schemes" data-hi="योजनाएं" data-en="Schemes">Schemes</a>
+          <a href="/#updates" data-hi="समाचार और अपडेट" data-en="News & updates">News &amp; updates</a>
+          <a href="/jobs.html" data-hi="नौकरी व रिजल्ट" data-en="Jobs & results">Jobs &amp; results</a>
+          <a href="/articles.html" data-hi="लेख" data-en="Articles">Articles</a>
+          <a href="/pages/about-us.html" data-hi="हमारे बारे में" data-en="About">About</a>
+          <a href="/pages/contact-us.html" data-hi="संपर्क" data-en="Contact">Contact</a>
+        </nav>
+        <div class="site-controls">
+          <button class="lang" data-lang-toggle data-lang-label type="button" aria-label="Change language">हिन्दी</button>
+          <button class="theme-toggle" data-theme-toggle type="button" aria-pressed="false" aria-label="Switch to dark theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-hi="डार्क मोड" data-en="Dark mode">Dark mode</span></button>
+        </div>
+      </div>
+    </header>
+    <main class={mainClass}>
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footgrid">
+          <div><h3 data-hi="पक्की जानकारी" data-en="Pakki Jankari">Pakki Jankari</h3><p data-hi="सरकारी योजनाओं और सार्वजनिक जानकारी पर स्वतंत्र, सरल हिंदी और English गाइड। हम सरकारी वेबसाइट नहीं हैं।" data-en="Independent, accessible Hindi and English guides to public schemes and information. We are not a government website.">Independent, accessible Hindi and English guides to public schemes and information. We are not a government website.</p></div>
+          <div><h3 data-hi="जानकारी देखें" data-en="Explore">Explore</h3><p><a href="/#schemes" data-hi="योजना गाइड" data-en="Scheme guides">Scheme guides</a></p><p><a href="/jobs.html" data-hi="सरकारी नौकरी व रिजल्ट" data-en="Jobs & results">Jobs &amp; results</a></p><p><a href="/articles.html" data-hi="सभी लेख" data-en="All articles">All articles</a></p><p><a href="/pages/faq.html">FAQs</a></p></div>
+          <div><h3 data-hi="जरूरी लिंक" data-en="Policies & help">Policies &amp; help</h3><p><a href="/pages/privacy-policy.html" data-hi="गोपनीयता नीति" data-en="Privacy policy">Privacy policy</a></p><p><a href="/pages/terms.html" data-hi="नियम और शर्तें" data-en="Terms & conditions">Terms &amp; conditions</a></p><p><a href="/pages/disclaimer.html" data-hi="अस्वीकरण" data-en="Disclaimer">Disclaimer</a></p><p><a href="/pages/contact-us.html" data-hi="संपर्क" data-en="Contact">Contact</a></p></div>
+        </div>
+        <div class="copy"><span data-hi="© 2026 पक्की जानकारी। सभी अधिकार सुरक्षित। सरकारी जानकारी में बदलाव संभव है; आधिकारिक स्रोत से पुष्टि करें।" data-en="© 2026 Pakki Jankari. All rights reserved. Information may change; verify with official sources.">© 2026 Pakki Jankari. All rights reserved. Information may change; verify with official sources.</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

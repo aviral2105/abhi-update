@@ -1,16 +1,18 @@
 {
   "name": "cm-kamal-yojana",
   "version": "1.0.0",
-  "description": "CM Kamal Yojana information portal with Vercel Web Analytics",
+  "description": "Astro static site for CM Kamal Yojana information",
   "private": true,
   "scripts": {
-    "dev": "echo 'Static site - open index.html in browser'",
-    "build": "echo 'No build step required for static site'",
-    "lint": "echo 'No linting configured for static HTML site'",
-    "test": "echo 'No tests configured'"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node scripts/validate-build.mjs"
   },
   "dependencies": {},
-  "devDependencies": {},
+  "devDependencies": {
+    "astro": "^5.16.6"
+  },
   "keywords": ["vercel-analytics", "static-site", "cm-kamal-yojana"],
   "repository": {
     "type": "git",

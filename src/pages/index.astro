@@ -1,0 +1,112 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { getCollection } from 'astro:content';
+import { articlePath } from '../lib/articles.js';
+import { readLegacyPage } from '../lib/legacy.js';
+
+const page = readLegacyPage('index.html');
+const articles = await getCollection('articles');
+const ordered = [...articles].sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const schemeArticles = ordered.filter(({ data }) => ['schemes', 'basics'].includes(data.category)).slice(0, 3);
+const updates = ordered.filter(({ data }) => ['news', 'announcements'].includes(data.category));
+const updateArticles = (updates.length ? updates : ordered).slice(0, 3);
+const topics = [
+  { key: 'schemes', titleHi: 'योजनाएं और पात्रता', titleEn: 'Schemes & eligibility', descriptionHi: 'योजना का परिचय, पात्रता और जरूरी शर्तें समझें।', descriptionEn: 'Understand scheme basics, eligibility and key conditions.', categories: ['schemes', 'basics'] },
+  { key: 'apply', titleHi: 'आवेदन और दस्तावेज', titleEn: 'Applications & documents', descriptionHi: 'आवेदन प्रक्रिया, जरूरी कागजात और स्टेटस गाइड।', descriptionEn: 'Application steps, required documents and status guides.', categories: ['apply'] },
+  { key: 'benefits', titleHi: 'लाभ और भुगतान', titleEn: 'Benefits & payments', descriptionHi: 'सहायता, बैंक और DBT से जुड़ी जानकारी।', descriptionEn: 'Information about assistance, banking and DBT.', categories: ['benefits'] },
+  { key: 'safety', titleHi: 'सुरक्षा और जागरूकता', titleEn: 'Safety & awareness', descriptionHi: 'फर्जी वेबसाइटों से बचाव और जरूरी सावधानियां।', descriptionEn: 'Avoid fake websites and protect personal information.', categories: ['safety'] },
+];
+const firstArticle = (categories) => ordered.find(({ data }) => categories.includes(data.category));
+const latest = ordered[0];
+const articleDate = (article) => (article.data.updated || article.data.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<SiteLayout
+  {...page}
+  title="पक्की जानकारी (Pakki Jankari) | Schemes, News & Updates"
+  description="Independent Hindi and English guides to government schemes, eligibility, applications, public updates and announcements. Verify current details at official sources."
+  ogTitle="पक्की जानकारी (Pakki Jankari) | Schemes, News & Updates"
+  ogDescription="Independent Hindi and English guides to government schemes, eligibility, applications, public updates and announcements. Verify current details at official sources."
+>
+  <section class="portal-hero">
+    <div class="wrap portal-hero-grid">
+      <div class="portal-hero-copy">
+        <p class="portal-eyebrow"><span data-hi="स्वतंत्र सार्वजनिक सूचना मंच" data-en="INDEPENDENT PUBLIC INFORMATION DESK">INDEPENDENT PUBLIC INFORMATION DESK</span></p>
+        <h1><span data-hi="योजनाएं, समाचार और जरूरी अपडेट — एक जगह।" data-en="Schemes, news and useful updates — in one place.">Schemes, news and useful updates — in one place.</span></h1>
+        <p class="portal-lead" data-hi="सरकारी योजनाओं और सार्वजनिक जानकारी को सरल हिंदी और English में समझें। आवेदन से पहले आधिकारिक स्रोतों पर विवरण जरूर जांचें।" data-en="Understand government schemes and public information in clear Hindi and English. Always verify details with official sources before applying.">Understand government schemes and public information in clear Hindi and English. Always verify details with official sources before applying.</p>
+        <div class="portal-actions">
+          <a class="portal-button primary" href="#schemes"><span data-hi="विषय देखें" data-en="Explore topics">Explore topics</span><span aria-hidden="true">↘</span></a>
+          <a class="portal-button secondary" href="/articles.html"><span data-hi="सभी लेख" data-en="All articles">All articles</span><span aria-hidden="true">→</span></a>
+        </div>
+        <div class="portal-proof-row">
+          <span><strong>{articles.length}</strong><span data-hi="सत्यापित गाइड" data-en="practical guides">practical guides</span></span>
+          <span><strong>HI / EN</strong><span data-hi="द्विभाषी जानकारी" data-en="bilingual information">bilingual information</span></span>
+          <span><strong>Independent</strong><span data-hi="स्वतंत्र प्रकाशक" data-en="editorial publisher">editorial publisher</span></span>
+        </div>
+      </div>
+      <aside class="portal-feature" aria-label="Latest guide">
+        <div class="portal-feature-top"><span class="portal-feature-mark" aria-hidden="true">H</span><span data-hi="नवीनतम गाइड" data-en="LATEST GUIDE">LATEST GUIDE</span></div>
+        {latest && <a class="portal-feature-link" href={articlePath(latest)}>
+          <span class="portal-category">{latest.data.category.replace('-', ' ')}</span>
+          <h2>{latest.data.title}</h2>
+          {latest.data.subtitle && <p>{latest.data.subtitle}</p>}
+          <span class="portal-feature-date">{articleDate(latest)} <span aria-hidden="true">↗</span></span>
+        </a>}
+        <div class="portal-feature-note"><span aria-hidden="true">ⓘ</span><span data-hi="हम सरकारी विभाग नहीं हैं। आवेदन और अंतिम नियम केवल आधिकारिक पोर्टल से जांचें।" data-en="We are not a government agency. Check official portals for applications and final rules.">We are not a government agency. Check official portals for applications and final rules.</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="portal-announcement" id="announcements">
+    <div class="wrap portal-announcement-inner"><span class="portal-announcement-icon" aria-hidden="true">!</span><div><p class="portal-kicker" data-hi="आधिकारिक जानकारी की पुष्टि" data-en="OFFICIAL-SOURCE CHECK">OFFICIAL-SOURCE CHECK</p><h2 data-hi="आवेदन से पहले सरकारी घोषणा और पात्रता की पुष्टि करें।" data-en="Verify official announcements and eligibility before applying.">Verify official announcements and eligibility before applying.</h2><p data-hi="योजना की तारीखें, पात्रता और आवेदन की उपलब्धता बदल सकती है। CM KAMAL की नवीनतम जानकारी के लिए आधिकारिक उत्तर प्रदेश पोर्टल देखें।" data-en="Scheme dates, eligibility and application availability can change. Check the official Uttar Pradesh portal for current CM KAMAL information.">Scheme dates, eligibility and application availability can change. Check the official Uttar Pradesh portal for current CM KAMAL information.</p></div><a class="portal-button secondary" href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener"><span data-hi="सरकारी पोर्टल" data-en="Official portal">Official portal</span><span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="portal-section" id="schemes">
+    <div class="wrap">
+      <div class="portal-section-heading">
+        <div><p class="portal-kicker" data-hi="विषय के अनुसार" data-en="BROWSE BY TOPIC">BROWSE BY TOPIC</p><h2 data-hi="आपको क्या जानना है?" data-en="What are you looking for?">What are you looking for?</h2></div>
+        <a class="portal-text-link" href="/articles.html"><span data-hi="सभी विषय" data-en="View all topics">View all topics</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="portal-topic-grid">
+        {topics.map((topic, index) => {
+          const article = firstArticle(topic.categories);
+          return <a class="portal-topic-card" href={article ? articlePath(article) : '/articles.html'}>
+            <span class={`portal-topic-icon icon-${topic.key}`} aria-hidden="true">{['⌂', '↗', '₹', '✓'][index]}</span>
+            <span class="portal-topic-number">0{index + 1}</span>
+            <h3 data-hi={topic.titleHi} data-en={topic.titleEn}>{topic.titleEn}</h3>
+            <p data-hi={topic.descriptionHi} data-en={topic.descriptionEn}>{topic.descriptionEn}</p>
+            <span class="portal-topic-arrow" aria-hidden="true">↗</span>
+          </a>;
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section portal-section-muted" id="updates">
+    <div class="wrap">
+      <div class="portal-section-heading">
+        <div><p class="portal-kicker" data-hi="पढ़ें और जानें" data-en="THE LATEST">THE LATEST</p><h2 data-hi="नई गाइड और अपडेट" data-en="Recent guides & updates">Recent guides &amp; updates</h2><p class="portal-section-intro" data-hi="योजनाओं से जुड़े नए लेख और उपयोगी जानकारी। आधिकारिक घोषणाओं के लिए सरकारी पोर्टल देखें।" data-en="Fresh explainers and useful scheme information. Check official portals for government announcements.">Fresh explainers and useful scheme information. Check official portals for government announcements.</p></div>
+        <a class="portal-text-link" href="/articles.html"><span data-hi="लेख संग्रह" data-en="Article archive">Article archive</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="portal-update-grid">
+        {updateArticles.map((article) => <a class="portal-update-card" href={articlePath(article)}>
+          <div class="portal-update-meta"><span class="portal-category">{article.data.category.replace('-', ' ')}</span><time datetime={article.data.published.toISOString()}>{articleDate(article)}</time></div>
+          <h3>{article.data.title}</h3>
+          {article.data.subtitle && <p>{article.data.subtitle}</p>}
+          <span class="portal-update-read" data-hi="लेख पढ़ें" data-en="Read guide">Read guide <span aria-hidden="true">→</span></span>
+        </a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section" id="featured-schemes">
+    <div class="wrap portal-split-section">
+      <div class="portal-split-heading"><p class="portal-kicker" data-hi="योजना गाइड" data-en="SCHEME GUIDES">SCHEME GUIDES</p><h2 data-hi="पहले समझें, फिर आवेदन करें।" data-en="Know the details before you apply.">Know the details before you apply.</h2><p data-hi="पात्रता, दस्तावेज और प्रक्रिया समझने के लिए हमारी CM Kamal Yojana गाइड पढ़ें। यह एक स्वतंत्र सूचना वेबसाइट है, सरकारी पोर्टल नहीं।" data-en="Explore our CM Kamal Yojana guides for eligibility, documents and application steps. This is an independent information site, not a government portal.">Explore our CM Kamal Yojana guides for eligibility, documents and application steps. This is an independent information site, not a government portal.</p><a class="portal-button primary" href="/pages/scheme.html"><span data-hi="CM Kamal Yojana गाइड" data-en="CM Kamal Yojana guide">CM Kamal Yojana guide</span><span aria-hidden="true">→</span></a></div>
+      <div class="portal-compact-list">
+        {schemeArticles.map((article) => <a class="portal-compact-item" href={articlePath(article)}><span class="portal-compact-dot" aria-hidden="true"></span><span><strong>{article.data.title}</strong><small>{article.data.subtitle || article.data.description}</small></span><span aria-hidden="true">↗</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><AdSlot label="Advertisement space · AdSense code goes here after approval" placement="home-between-sections" /></div>
+</SiteLayout>

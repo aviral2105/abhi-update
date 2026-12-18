@@ -1,0 +1,6 @@
+---
+const { label = 'Advertisement space', placement } = Astro.props;
+---
+<div class="adslot" data-ad-placement={placement} aria-label="Advertisement">
+  {label}
+</div>

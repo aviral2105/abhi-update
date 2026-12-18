@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { readLegacyPage, splitAdSlots } from '../lib/legacy.js';
+import { getCollection } from 'astro:content';
+import { articleLinkMarkup, articleToolsMarkup } from '../lib/articles.js';
+
+const page = readLegacyPage('articles.html');
+const articles = await getCollection('articles');
+let body = page.body;
+body = body.replace(/<div class="article-tools">[\s\S]*?<\/div>/, articleToolsMarkup(articles));
+body = body.replace(/<div class="article-list">[\s\S]*?<\/div>/, `<div class="article-list">${articleLinkMarkup(articles)}</div>`);
+const segments = splitAdSlots(body);
+---
+<SiteLayout {...page}>
+  {segments.map((segment) => segment.type === 'ad' ? <AdSlot label={segment.label} placement={segment.placement} /> : <Fragment set:html={segment.value} />)}
+</SiteLayout>

@@ -1,0 +1,86 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getCollection } from 'astro:content';
+
+const notices = (await getCollection('jobNotices', ({ data }) => !data.draft)).sort((a, b) => {
+  const aDate = (a.data.updated || a.data.published).valueOf();
+  const bDate = (b.data.updated || b.data.published).valueOf();
+  return bDate - aDate;
+});
+
+const typeNames = {
+  job: { en: 'Government job', hi: 'सरकारी नौकरी' },
+  'admit-card': { en: 'Admit card', hi: 'एडमिट कार्ड' },
+  result: { en: 'Result', hi: 'रिजल्ट' },
+};
+const statusNames = {
+  open: { en: 'Applications open', hi: 'आवेदन जारी' },
+  upcoming: { en: 'Upcoming', hi: 'आगामी' },
+  closed: { en: 'Applications closed', hi: 'आवेदन बंद' },
+  released: { en: 'Released', hi: 'जारी' },
+};
+const dateLabel = (label, date) => date ? `${label}: ${date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : null;
+const dateDetails = (notice) => [
+  dateLabel('Last date', notice.data.applicationEnd),
+  dateLabel('Exam', notice.data.examDate),
+  dateLabel('Result', notice.data.resultDate),
+].filter(Boolean);
+const description = 'Find government job notifications, admit cards and results. Check dates and apply or download only through the official department website.';
+---
+<SiteLayout
+  title="Government Jobs, Admit Cards & Results | Pakki Jankari"
+  description={description}
+  canonical={new URL('/jobs.html', Astro.site).href}
+  ogTitle="Government Jobs, Admit Cards & Results | Pakki Jankari"
+  ogDescription={description}
+>
+  <section class="jobs-hero">
+    <div class="wrap">
+      <p class="portal-kicker" data-hi="नौकरी सूचना डेस्क" data-en="CAREER NOTICE DESK">CAREER NOTICE DESK</p>
+      <h1 data-hi="सरकारी नौकरी, एडमिट कार्ड और रिजल्ट" data-en="Government jobs, admit cards & results">Government jobs, admit cards &amp; results</h1>
+      <p data-hi="नई भर्तियों की जानकारी, परीक्षा प्रवेश-पत्र और परिणाम — एक जगह। आवेदन करने या दस्तावेज डाउनलोड करने से पहले आधिकारिक वेबसाइट पर सूचना जरूर जांचें।" data-en="Browse recruitment notices, exam admit cards and results in one place. Always confirm details on the official website before applying or downloading documents.">Browse recruitment notices, exam admit cards and results in one place. Always confirm details on the official website before applying or downloading documents.</p>
+      <div class="jobs-trust-note"><span aria-hidden="true">ⓘ</span><span data-hi="पक्की जानकारी एक स्वतंत्र सूचना वेबसाइट है, सरकारी भर्ती बोर्ड नहीं। किसी भी आवेदन शुल्क या दस्तावेज के लिए केवल संबंधित आधिकारिक पोर्टल का उपयोग करें।" data-en="Pakki Jankari is an independent information website, not a government recruitment board. Use the relevant official portal for applications, fees and documents.">Pakki Jankari is an independent information website, not a government recruitment board. Use the relevant official portal for applications, fees and documents.</span></div>
+    </div>
+  </section>
+
+  <section class="portal-section jobs-list-section">
+    <div class="wrap">
+      <div class="portal-section-heading jobs-heading">
+        <div><p class="portal-kicker" data-hi="नवीनतम सूचनाएं" data-en="LATEST NOTICES">LATEST NOTICES</p><h2 data-hi="भर्ती और परीक्षा अपडेट" data-en="Recruitment & exam updates">Recruitment &amp; exam updates</h2></div>
+      </div>
+      <div class="article-tools jobs-tools">
+        <input class="article-search" type="search" placeholder="Search notices" data-placeholder-en="Search notices" data-placeholder-hi="सूचनाएं खोजें" aria-label="Search notices" data-article-search />
+        <button class="filter-chip active" type="button" data-filter="all" data-hi="सभी" data-en="All">All</button>
+        <button class="filter-chip" type="button" data-filter="job" data-hi="सरकारी नौकरी" data-en="Government jobs">Government jobs</button>
+        <button class="filter-chip" type="button" data-filter="admit-card" data-hi="एडमिट कार्ड" data-en="Admit cards">Admit cards</button>
+        <button class="filter-chip" type="button" data-filter="result" data-hi="रिजल्ट" data-en="Results">Results</button>
+      </div>
+
+      {notices.length ? (
+        <div class="jobs-notice-grid">
+          {notices.map((notice) => <a
+            class="job-notice-card article-link"
+            href={notice.data.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-category={notice.data.noticeType}
+          >
+            <div class="job-notice-top"><span class="portal-category">{typeNames[notice.data.noticeType].en}</span><span class={`notice-status status-${notice.data.status}`}>{statusNames[notice.data.status].en}</span></div>
+            <p class="job-organization">{notice.data.organization}</p>
+            <h3>{notice.data.title}</h3>
+            <p class="job-summary">{notice.data.description}</p>
+            {dateDetails(notice).length > 0 && <div class="job-dates">{dateDetails(notice).map((date) => <span>{date}</span>)}</div>}
+            <div class="job-notice-footer"><span>Updated {(notice.data.updated || notice.data.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span><strong>Official notice ↗</strong></div>
+          </a>)}
+        </div>
+      ) : (
+        <div class="jobs-empty-state">
+          <span class="jobs-empty-icon" aria-hidden="true">▤</span>
+          <h3 data-hi="अभी कोई नौकरी सूचना प्रकाशित नहीं है" data-en="No notices published yet">No notices published yet</h3>
+          <p data-hi="नई भर्ती, एडमिट कार्ड या रिजल्ट सूचना सत्यापित होने के बाद यहां दिखाई देगी। अभी संबंधित सरकारी विभाग की आधिकारिक वेबसाइट देखें।" data-en="Verified recruitment, admit-card and result notices will appear here when published. For now, visit the relevant government department's official website.">Verified recruitment, admit-card and result notices will appear here when published. For now, visit the relevant government department's official website.</p>
+        </div>
+      )}
+      <p class="jobs-no-results" data-no-results hidden data-hi="आपकी खोज से मेल खाती कोई सूचना नहीं मिली।" data-en="No notices match your search.">No notices match your search.</p>
+    </div>
+  </section>
+</SiteLayout>

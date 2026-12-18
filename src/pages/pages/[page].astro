@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getLegacyPagePaths, readLegacyPage, splitAdSlots } from '../../lib/legacy.js';
+
+export function getStaticPaths() {
+  return getLegacyPagePaths().map((page) => ({ params: { page } }));
+}
+
+const { page: pageName } = Astro.params;
+const page = readLegacyPage(`pages/${pageName}.html`);
+const segments = splitAdSlots(page.body);
+---
+<SiteLayout {...page}>
+  {segments.map((segment) => segment.type === 'ad' ? <AdSlot label={segment.label} placement={segment.placement} /> : <Fragment set:html={segment.value} />)}
+</SiteLayout>

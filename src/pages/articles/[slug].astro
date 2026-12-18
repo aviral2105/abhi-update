@@ -1,0 +1,55 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getImage, Picture } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import { readLegacyPage, splitAdSlots } from '../../lib/legacy.js';
+import { articlePath, sortArticles } from '../../lib/articles.js';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { title, description, seoTitle, seoDescription, sourceHtml, author, published, updated, featuredImage, imageAlt, category } = article.data;
+const path = articlePath(article);
+const page = sourceHtml ? readLegacyPage(sourceHtml) : null;
+const segments = page ? splitAdSlots(page.body) : [];
+const canonical = new URL(path, Astro.site).href;
+const related = sortArticles((await getCollection('articles')).filter((item) => item.id !== article.id && item.data.category === category).slice(0, 3));
+const socialImage = featuredImage ? await getImage({ src: featuredImage, width: 1200, format: 'webp', quality: 76 }) : null;
+const schema = !page ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: published.toISOString(),
+  dateModified: (updated || published).toISOString(),
+  author: { '@type': 'Organization', name: author },
+  publisher: { '@type': 'Organization', name: 'Pakki Jankari' },
+  mainEntityOfPage: canonical,
+  ...(socialImage ? { image: new URL(socialImage.src, canonical).href } : {}),
+} : null;
+---
+{page ? (
+  <SiteLayout {...page} canonical={canonical}>
+    {segments.map((segment) => segment.type === 'ad' ? <AdSlot label={segment.label} placement={segment.placement} /> : <Fragment set:html={segment.value} />)}
+  </SiteLayout>
+) : (
+  <SiteLayout title={seoTitle || title} description={seoDescription || description} canonical={canonical} ogType="article" ogImage={socialImage?.src}>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <div class="wrap">
+      <div class="breadcrumbs"><a href="/">Home</a> / <a href="/articles.html">Articles</a> / {title}</div>
+      <section class="section">
+        <span class="eyebrow">CM KAMAL YOJANA GUIDE</span>
+        <h1>{title}</h1>
+        <p class="meta">By {author} · Updated {(updated || published).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+        {featuredImage && <Picture src={featuredImage} alt={imageAlt || title} widths={[480, 768, 1200]} sizes="(max-width: 700px) 92vw, 900px" formats={['avif', 'webp']} fallbackFormat="webp" quality={76} loading="eager" fetchpriority="high" decoding="async" class="article-featured-image" />}
+        <article class="content"><Content /></article>
+        {related.length > 0 && <aside class="related-articles"><h2>Related articles</h2><div class="article-list">{related.map((item) => <a class="article-link" href={articlePath(item)}><strong>{item.data.title}</strong><span class="meta">{item.data.category}</span></a>)}</div></aside>}
+      </section>
+    </div>
+  </SiteLayout>
+)}
