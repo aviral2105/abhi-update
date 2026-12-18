@@ -1,0 +1,76 @@
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: listingTitle
+        type: string
+      - name: subtitle
+        type: string
+      - name: description
+        type: text
+      - name: category
+        type: string
+      - name: tags
+        type: string
+        list: true
+      - name: author
+        type: string
+      - name: published
+        type: date
+      - name: updated
+        type: date
+      - name: sourceHtml
+        type: string
+      - name: order
+        type: number
+      - name: featuredImage
+        type: image
+      - name: imageAlt
+        type: string
+      - name: seoTitle
+        type: string
+      - name: seoDescription
+        type: text
+      - name: body
+        type: rich-text
+  - name: jobs
+    label: Jobs
+    type: collection
+    path: src/content/jobs
+    filename: "{primary}.md"
+    exclude:
+      - _template.md
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: noticeType
+        type: string
+      - name: draft
+        type: boolean
+      - name: organization
+        type: string
+      - name: officialUrl
+        type: string
+      - name: published
+        type: date
+      - name: updated
+        type: date
+      - name: status
+        type: string
+      - name: applicationStart
+        type: date
+      - name: applicationEnd
+        type: date
+      - name: examDate
+        type: date
+      - name: resultDate
+        type: date
+      - name: body
+        type: rich-text
