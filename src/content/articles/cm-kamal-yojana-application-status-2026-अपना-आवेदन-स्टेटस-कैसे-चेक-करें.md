@@ -9,7 +9,7 @@ description: >-
   चेक करें, आवेदन Pending होने का क्या मतलब है और आवेदन Approved हुआ है या नहीं,
   इसकी जानकारी कैसे प्राप्त करें।
 category: news
-draft: true
+draft: false
 tags:
   - cm kamal yojna Application Status
 author: Abhinav Pandey
