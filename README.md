@@ -1,4 +1,4 @@
-# Pakki Jankari
+# Abhi-Update
 
 Static Astro website migrated from the original HTML/CSS/vanilla JavaScript site. Original source pages and article files remain in place as content backups; Astro writes the deployable site to `dist/`.
 
@@ -25,7 +25,7 @@ title: Article title
 description: Search and social description.
 category: news # basics, apply, benefits, safety, news, or education
 tags: [scheme, update]
-author: Pakki Jankari Editorial Desk
+author: Abhi-Update Editorial Desk
 published: '2026-12-18'
 updated: '2026-12-18'
 # featuredImage: ../../assets/article-images/article-cover.jpg

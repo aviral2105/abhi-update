@@ -5,7 +5,7 @@ description: 'CM Kamal Yojana FAQ: लोगों के आम सवाल. R
 category: basics
 draft: false
 tags: [faq, eligibility, application]
-author: Pakki Jankari Editorial Desk
+author: Abhi-Update Editorial Desk
 published: '2026-12-15'
 updated: '2026-12-15'
 sourceHtml: articles/cm-kamal-yojana-faq.html

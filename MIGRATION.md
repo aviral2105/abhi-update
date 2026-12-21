@@ -4,7 +4,7 @@
 
 The original HTML pages, articles, stylesheet, script, sitemap, robots file, and verification file remain unchanged as source backups. The Vercel output directory was intentionally changed to `dist/` for the Astro build. Astro builds a separate static site there. Legacy page bodies are rendered from their original HTML source at build time to avoid rewriting or shortening any article; new articles are authored as Markdown in `src/content/articles/` and use the same article route/template.
 
-The home page is now a bilingual public-information portal branded **Pakki Jankari**, for schemes, guides, news/update entries, and announcements. It includes a persistent light/dark theme switch and Hindi/English UI switch. Existing article bodies remain untouched and already carry their original Hindi/English content; displayed publisher references and Markdown author metadata use the new brand. New collection categories include `schemes`, `news`, and `announcements` for homepage feeds.
+The home page is now a bilingual public-information portal branded **Abhi-Update**, for schemes, guides, news/update entries, and announcements. It includes a persistent light/dark theme switch and Hindi/English UI switch. Existing article bodies remain untouched and already carry their original Hindi/English content; displayed publisher references and Markdown author metadata use the new brand. New collection categories include `schemes`, `news`, and `announcements` for homepage feeds.
 
 ## URL mapping
 

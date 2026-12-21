@@ -1,7 +1,7 @@
 {
-  "name": "cm-kamal-yojana",
+  "name": "abhi-update",
   "version": "1.0.0",
-  "description": "Astro static site for CM Kamal Yojana information",
+  "description": "Astro static site for Abhi-Update public information",
   "private": true,
   "scripts": {
     "dev": "astro dev",
@@ -16,6 +16,6 @@
   "keywords": ["vercel-analytics", "static-site", "cm-kamal-yojana"],
   "repository": {
     "type": "git",
-    "url": "https://github.com/aviral2105/cm-kamal-yojana"
+    "url": "https://github.com/aviral2105/abhi-update"
   }
 }

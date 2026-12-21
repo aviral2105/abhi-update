@@ -30,7 +30,7 @@ const schema = !page ? {
   ...(published ? { datePublished: published.toISOString() } : {}),
   ...((updated || published) ? { dateModified: (updated || published).toISOString() } : {}),
   author: { '@type': 'Organization', name: author },
-  publisher: { '@type': 'Organization', name: 'Pakki Jankari' },
+  publisher: { '@type': 'Organization', name: 'Abhi-Update' },
   mainEntityOfPage: canonical,
   ...(socialImage ? { image: new URL(socialImage.src, canonical).href } : {}),
 } : null;

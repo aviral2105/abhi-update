@@ -5,7 +5,7 @@ description: 'CM Kamal Yojana Fake Website से कैसे बचें?. Re
 category: safety
 draft: false
 tags: [safety, scam-prevention, official-portal]
-author: Pakki Jankari Editorial Desk
+author: Abhi-Update Editorial Desk
 published: '2026-12-15'
 updated: '2026-12-15'
 sourceHtml: articles/cm-kamal-yojana-fake-website.html

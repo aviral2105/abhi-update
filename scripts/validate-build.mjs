@@ -26,6 +26,8 @@ const allHtml = htmlFiles.map((path) => readFileSync(path, 'utf8'));
 const joinedHtml = allHtml.join('\n');
 assert.ok(allHtml.every((html) => /<link rel="canonical" href="https:\/\//.test(html)), 'Every HTML page must have an absolute canonical');
 assert.ok(allHtml.every((html) => /property="og:title"/.test(html) && /property="og:description"/.test(html)), 'Open Graph title/description missing');
+assert.ok(joinedHtml.includes('Abhi-Update'), 'New site branding missing from generated pages');
+assert.ok(!/Pakki Jankari|पक्की जानकारी/i.test(joinedHtml), 'Old site branding remains in generated pages');
 
 const adPages = allHtml.filter((html) => html.includes('ca-pub-6091539371407530'));
 const sourceFiles = [

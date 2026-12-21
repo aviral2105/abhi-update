@@ -23,7 +23,7 @@ const articles = defineCollection({
       z.enum(['basics', 'apply', 'benefits', 'safety', 'schemes', 'news', 'announcements', 'education']).optional(),
     ).transform((value) => value || 'news'),
     tags: z.preprocess((value) => value == null || value === '' ? [] : value, z.array(z.string()).default([])),
-    author: optionalText('Pakki Jankari Editorial Desk'),
+    author: optionalText('Abhi-Update Editorial Desk'),
     published: optionalDate,
     updated: optionalDate,
     featuredImage: z.preprocess((value) => value === '' ? undefined : value, image().optional()),

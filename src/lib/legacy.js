@@ -16,7 +16,7 @@ export function readLegacyPage(relativePath) {
     const tag = head.match(new RegExp(`<meta[^>]+(?:name|property)=["']${name}["'][^>]*>`, 'i'))?.[0] ?? '';
     return attr(tag, 'content');
   };
-  const title = decodeEntities(head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? 'CM Kamal Yojana | Pakki Jankari').replace(/Hackthic/g, 'Pakki Jankari');
+  const title = decodeEntities(head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? 'CM Kamal Yojana | Abhi-Update').replace(/Hackthic/g, 'Abhi-Update');
   const canonical = head.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1];
   const scripts = [...head.matchAll(/<script\b[\s\S]*?<\/script>/gi)]
     .map(([script]) => script)
@@ -33,17 +33,17 @@ export function readLegacyPage(relativePath) {
 
   return {
     title,
-    description: decodeEntities(meta('description')).replace(/Hackthic/g, 'Pakki Jankari'),
+    description: decodeEntities(meta('description')).replace(/Hackthic/g, 'Abhi-Update'),
     robots: meta('robots') || 'index,follow,max-image-preview:large',
-    ogTitle: decodeEntities(meta('og:title') || title).replace(/Hackthic/g, 'Pakki Jankari'),
-    ogDescription: decodeEntities(meta('og:description') || meta('description')).replace(/Hackthic/g, 'Pakki Jankari'),
+    ogTitle: decodeEntities(meta('og:title') || title).replace(/Hackthic/g, 'Abhi-Update'),
+    ogDescription: decodeEntities(meta('og:description') || meta('description')).replace(/Hackthic/g, 'Abhi-Update'),
     ogType: meta('og:type') || 'website',
     adsenseAccount: meta('google-adsense-account'),
     themeColor: meta('theme-color') || '#176b45',
     mainClass: attr(mainMatch[1], 'class'),
-    body: body.replace(/Hackthic/g, 'Pakki Jankari'),
+    body: body.replace(/Hackthic/g, 'Abhi-Update'),
     headScripts: scripts,
-    structuredData: structuredData.replace(/Hackthic/g, 'Pakki Jankari'),
+    structuredData: structuredData.replace(/Hackthic/g, 'Abhi-Update'),
     canonical: canonical || new URL(relativePath === 'index.html' ? '/' : `/${relativePath.replace(/\\/g, '/')}`, SITE_URL).href,
   };
 }

@@ -45,7 +45,7 @@ function updateMenuControl() {
 
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('pakki-jankari-theme', theme); } catch {}
+  try { localStorage.setItem('abhi-update-theme', theme); } catch {}
   updateThemeControl();
 }
 

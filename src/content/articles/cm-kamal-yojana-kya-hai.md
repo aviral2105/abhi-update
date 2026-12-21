@@ -5,7 +5,7 @@ description: CM Kamal Yojana क्या है? पूरी जानका�
 category: basics
 draft: false
 tags: [scheme, overview, hindi]
-author: Pakki Jankari Editorial Desk
+author: Abhi-Update Editorial Desk
 published: '2026-12-15'
 updated: '2026-12-15'
 sourceHtml: articles/cm-kamal-yojana-kya-hai.html
